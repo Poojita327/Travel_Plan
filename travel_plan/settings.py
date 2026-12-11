@@ -30,6 +30,9 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     '.vercel.app',
 ]
+CSRF_TRUSTED_ORIGINS = [
+    'https://travel-plan-gamma-three.vercel.app',
+]
 
 
 # Application definition
