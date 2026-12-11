@@ -1,0 +1,40 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'travel_app/style.css' %}">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Travel Plans</title>
+</head>
+<body>
+<div class="container">
+    <h1>My Travel Plans</h1>
+    <a href="{% url 'create_travel' %}" class="btn">
+        + Add New Travel Plan
+    </a>
+    {% for travel in travels %}
+        <div class="travel-card">
+            <h2>{{ travel.title }}</h2>
+            <p><strong>Destination:</strong> {{ travel.destination }}</p>
+            <p><strong>Start Date:</strong> {{ travel.start_date }}</p>
+            <p><strong>End Date:</strong> {{ travel.end_date }}</p>
+            <p><strong>Budget:</strong> ₹{{ travel.budget }}</p>
+            <div class="actions">
+                <a href="{% url 'travel_details' travel.id %}" class="btn">
+                    View Details
+                </a>
+                <a href="{% url 'update_travel' travel.id %}" class="btn">
+                    Edit
+                </a>
+                <a href="{% url 'delete_travel' travel.id %}" class="btn btn-delete">
+                    Delete
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-message">
+            No travel plans available. Add your first travel plan!
+        </div>
+    {% endfor %}
+</div>
+</body>
+</html>

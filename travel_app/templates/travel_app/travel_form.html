@@ -1,0 +1,8 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'travel_app/style.css' %}">
+<h1>Create Your Travel Plan</h1>
+<form method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="'submit">Save Travel Plan</button>
+</form>

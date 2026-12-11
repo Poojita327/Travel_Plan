@@ -1,0 +1,19 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'travel_app/style.css' %}">
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Travel Details</title>
+    </head>
+    <body>
+        <h1>{{ travel.title }}</h1>
+        <p>Destination: {{ travel.destination }}</p>
+        <p>Description: {{ travel.description }}</p>
+        <p>Start Date: {{ travel.start_date }}</p>
+        <p>End Date: {{ travel.end_date }}</p>
+        <p>Budget: {{ travel.budget }}</p>
+        <p>Travelers: {{ travel.travelers }}</p>
+        <p>Status: {{ travel.status }}</p>
+        <a href="{% url 'travel_list' %}">Back to Travel Plans</a>
+    </body>
+</html>
