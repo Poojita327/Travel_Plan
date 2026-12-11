@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-o$#0puj3%xd80q%3x31-1nmw#n=u(x4i(rq4@&u5!p)25y8o#m
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'travel-plan-fbu9.vercel.app',
+    'localhost',
+    '127.0.0.1',
+]
 
 
 # Application definition
