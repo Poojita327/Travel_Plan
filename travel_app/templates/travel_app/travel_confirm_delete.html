@@ -1,15 +1,49 @@
+
+{% load static %}
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Delete Travel Plan</title>
+    <link rel="stylesheet" href="{% static 'travel_app/style.css' %}">
 </head>
 <body>
-    <h1>Delete Travel Plan</h1>
-    <p>Are you sure you want to delete "{{ travel.title }}"?</p>
-    <form method="POST">
-        {% csrf_token %}
-        <button type="submit">Yes, Delete</button>
-    </form>
-    <a href="{% url 'travel_list' %}">Cancel</a>
+
+<div class="container">
+
+    <div class="confirm-box">
+
+        <div class="delete-icon">!</div>
+
+        <h1>Delete Travel Plan?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ travel.title }}</strong>?
+        </p>
+
+        <p class="warning-text">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST" class="delete-form">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-delete">
+                Yes, Delete
+            </button>
+
+            <a href="{% url 'travel_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
 </body>
 </html>
+

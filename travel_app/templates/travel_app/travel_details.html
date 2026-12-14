@@ -1,19 +1,77 @@
+
 {% load static %}
-<link rel="stylesheet" href="{% static 'travel_app/style.css' %}">
+
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Travel Details</title>
-    </head>
-    <body>
-        <h1>{{ travel.title }}</h1>
-        <p>Destination: {{ travel.destination }}</p>
-        <p>Description: {{ travel.description }}</p>
-        <p>Start Date: {{ travel.start_date }}</p>
-        <p>End Date: {{ travel.end_date }}</p>
-        <p>Budget: {{ travel.budget }}</p>
-        <p>Travelers: {{ travel.travelers }}</p>
-        <p>Status: {{ travel.status }}</p>
-        <a href="{% url 'travel_list' %}">Back to Travel Plans</a>
-    </body>
+<head>
+    <title>Travel Details</title>
+    <link rel="stylesheet" href="{% static 'travel_app/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="details-box">
+
+        <h1>Travel Details</h1>
+
+        <h2>{{ travel.title }}</h2>
+
+        <div class="detail-item">
+            <strong>Destination</strong>
+            <span>{{ travel.destination }}</span>
+        </div>
+
+        <div class="detail-item">
+            <strong>Description</strong>
+            <span>{{ travel.description }}</span>
+        </div>
+
+        <div class="detail-item">
+            <strong>Start Date</strong>
+            <span>{{ travel.start_date }}</span>
+        </div>
+
+        <div class="detail-item">
+            <strong>End Date</strong>
+            <span>{{ travel.end_date }}</span>
+        </div>
+
+        <div class="detail-item">
+            <strong>Budget</strong>
+            <span>₹{{ travel.budget }}</span>
+        </div>
+
+        <div class="detail-item">
+            <strong>Number of Travelers</strong>
+            <span>{{ travel.travelers }}</span>
+        </div>
+
+        <div class="detail-item">
+            <strong>Status</strong>
+            <span>{{ travel.status }}</span>
+        </div>
+
+        <div class="actions">
+
+            <a href="{% url 'update_travel' travel.id %}" class="btn">
+                Edit Travel Plan
+            </a>
+
+            <a href="{% url 'delete_travel' travel.id %}"
+               class="btn btn-delete">
+                Delete
+            </a>
+
+            <a href="{% url 'travel_list' %}" class="btn btn-secondary">
+                Back to Plans
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
 </html>
