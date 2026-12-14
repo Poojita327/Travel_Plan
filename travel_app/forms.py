@@ -4,4 +4,13 @@ from .models import TravelPlan
 class TravelPlanForm(forms.ModelForm):
     class Meta:
         model = TravelPlan
-        fields = '__all__'
+        fields = [
+            'title',
+            'destination',
+            'description',
+            'start_date',
+            'end_date',
+            'budget',
+            'travelers',
+            'status'
+        ]

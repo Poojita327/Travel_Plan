@@ -35,6 +35,10 @@
             No travel plans available. Add your first travel plan!
         </div>
     {% endfor %}
+    <form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
 </div>
 </body>
 </html>

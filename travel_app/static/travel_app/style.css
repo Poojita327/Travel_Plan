@@ -271,3 +271,50 @@ button:hover,
         padding: 22px;
     }
 }
+
+/* Authentication Pages */
+
+.auth-box {
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.auth-box h1 {
+    margin-bottom: 10px;
+}
+
+.auth-box > p {
+    text-align: center;
+    color: #64748b;
+}
+
+.auth-box form {
+    padding: 15px 0;
+    box-shadow: none;
+}
+
+.auth-box button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.auth-link {
+    margin-top: 20px;
+}
+
+.auth-link a {
+    color: #159a91;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c !important;
+    padding: 10px;
+    border-radius: 6px;
+}

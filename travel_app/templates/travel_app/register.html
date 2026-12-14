@@ -1,0 +1,37 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'travel_app/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="auth-box">
+
+        <h1>Create Account</h1>
+        <p>Register to manage your travel plans.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn">
+                Register
+            </button>
+        </form>
+
+        <p class="auth-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

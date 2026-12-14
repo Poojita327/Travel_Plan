@@ -14,3 +14,9 @@ db.sqlite3
 
 # IDE files
 .vscode/
+
+env/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
